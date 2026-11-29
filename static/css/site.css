@@ -1841,3 +1841,16 @@ h3, h4 { letter-spacing: -0.005em; }
             background: var(--spark); color: #fff; font-size: .72rem; font-weight: 700; }
 .plan-setup.is-free s { text-decoration-thickness: 1.5px; }
 .plan-setup.is-free strong { color: var(--accent); }
+
+.founding .founding-head { font-family: var(--heading); font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: .4rem; }
+.founding-left { margin-top: .6rem !important; color: var(--spark) !important; }
+.founding-left strong { color: var(--spark) !important; }
+.founding-pill {
+  display: inline-block; margin-bottom: 1.2rem; padding: .45rem 1rem; border-radius: 999px;
+  background: rgba(255,255,255,.92); color: var(--ink); text-decoration: none; font-size: .92rem;
+  box-shadow: 0 6px 18px -8px rgba(14,28,24,.35);
+}
+.founding-pill strong { color: var(--spark); }
+@media (max-width: 700px) { .founding-pill { font-size: .84rem; } }
+.founding .founding-head, .founding p { text-wrap: balance; }
