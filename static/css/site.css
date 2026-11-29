@@ -1884,3 +1884,8 @@ h3, h4 { letter-spacing: -0.005em; }
 .lp-price strong { font-family: var(--heading); font-size: 1.35rem; color: var(--ink); }
 .lp-small { max-width: 46rem; margin: .9rem auto 0; text-align: center; font-size: .88rem; color: var(--ink-3); }
 .lp-book { max-width: 820px; }
+/* Landing page: the two sections around the founder quote were each using the
+   full section padding, which left a big empty gap above it. */
+.lp-spots { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.lp-proof { padding-top: clamp(2.2rem, 4.5vw, 3.2rem); }
+.lp-proof .founder { margin-top: 0; }
