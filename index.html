@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=3137ffbd">
+<link rel="stylesheet" href="/static/css/site.css?v=e1ce03c6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -829,19 +829,49 @@
           
 
 <div class="cal-block">
-  <div id="cal-inline" class="cal-inline" data-cal-link="statli/discovery-call">
-    <div class="cal-loading">
-      <p class="label">Loading the calendar…</p>
-      <p>If it doesn't appear in a few seconds, use the form below. It reaches me either way.</p>
+  <form class="book lead-form" id="lead-form" data-endpoint="https://formsubmit.co/ajax/hello@askstatli.com">
+    <p class="lead-step"><span>1</span> Your details <span class="lead-step-next">2 Pick a time</span></p>
+    <div style="position:absolute;left:-9999px" aria-hidden="true">
+      <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     </div>
-  </div>
+    <div class="f-row">
+      <div class="f">
+        <label for="ld-name">Your name <span class="req">*</span></label>
+        <input id="ld-name" type="text" name="name" required autocomplete="name">
+      </div>
+      <div class="f">
+        <label for="ld-clinic">Clinic name <span class="req">*</span></label>
+        <input id="ld-clinic" type="text" name="clinic" required autocomplete="organization">
+      </div>
+    </div>
+    <div class="f-row">
+      <div class="f">
+        <label for="ld-email">Email <span class="req">*</span></label>
+        <input id="ld-email" type="email" name="email" required autocomplete="email">
+      </div>
+      <div class="f">
+        <label for="ld-phone">Mobile <span class="req">*</span></label>
+        <input id="ld-phone" type="tel" name="phone" required autocomplete="tel">
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg" type="submit">Next: pick a time</button>
+  </form>
 
-  <details class="cal-fallback">
-    <summary>None of these times work, or the calendar won't load?</summary>
-    <p class="form-note" style="margin:.9rem 0 1.2rem">
-      Send it through here instead and I'll come back with times that suit you.
-    </p>
-    
+  <div id="cal-step" hidden>
+    <p class="lead-step"><span class="done">&#10003;</span> Your details <span class="lead-step-on">2 Pick a time</span></p>
+    <div id="cal-inline" class="cal-inline" data-cal-link="statli/discovery-call">
+      <div class="cal-loading">
+        <p class="label">Loading the calendar…</p>
+        <p>If it doesn't appear in a few seconds, use the form below. It reaches me either way.</p>
+      </div>
+    </div>
+
+    <details class="cal-fallback">
+      <summary>None of these times work, or the calendar won't load?</summary>
+      <p class="form-note" style="margin:.9rem 0 1.2rem">
+        Send it through here instead and I'll come back with times that suit you.
+      </p>
+      
 <form class="book">
   <input type="hidden" name="source" value="home">
   
@@ -983,7 +1013,8 @@
     real dashboard against your questions, not a slide deck.
   </p>
 </form>
-  </details>
+    </details>
+  </div>
 </div>
 
 <script>
@@ -1014,12 +1045,14 @@
 })(window, "https://app.cal.com/embed/embed.js", "init");
 
 
+function startCalendar(lead) {
 Cal("init", { origin: "https://cal.com" });
 
 Cal("inline", {
   elementOrSelector: "#cal-inline",
   calLink: "statli/discovery-call",
-  config: { layout: "month_view" }
+  config: { layout: "month_view", name: lead.name, email: lead.email,
+            notes: "Clinic: " + lead.clinic + ". Mobile: " + lead.phone }
 });
 
 // Match the site rather than Cal's defaults. Always light, like the site
@@ -1045,6 +1078,48 @@ setTimeout(function () {
     if (fb) fb.open = true;
   }
 }, 6000);
+}
+
+// Step 1: email the details to hello@, then show the calendar. The calendar
+// opens whether or not the email went through: a lost lead email must never
+// stop someone booking.
+(function () {
+  var f = document.getElementById('lead-form');
+  if (!f) return;
+  var endpoint = f.getAttribute('data-endpoint');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(f), get = function (k) { return (d.get(k) || '').toString().trim(); };
+    var lead = { name: get('name'), clinic: get('clinic'), email: get('email'), phone: get('phone') };
+    if (!lead.name || !lead.clinic || !lead.email || !lead.phone) return;
+    function next() {
+      f.style.display = 'none';
+      var step = document.getElementById('cal-step');
+      step.hidden = false;
+      // Prefill the fallback form too, in case they need it.
+      ['name', 'clinic', 'email', 'phone'].forEach(function (k) {
+        var i = step.querySelector('form [name=' + k + ']');
+        if (i && !i.value) i.value = lead[k];
+      });
+      startCalendar(lead);
+      step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (get('website') || !endpoint) { next(); return; }   // bot, or a preview with no endpoint
+    var btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'One moment…';
+    var timer = setTimeout(next, 4000);                     // don't keep them waiting on it
+    fetch(endpoint, { method: 'POST',
+                      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                      body: JSON.stringify({
+                        _subject: 'Demo lead: ' + lead.clinic + ' (picking a time)',
+                        _template: 'table', _captcha: 'false', _replyto: lead.email,
+                        name: lead.name, clinic: lead.clinic, email: lead.email, mobile: lead.phone,
+                        note: 'Entered their details on askstatli.com. A Cal.com booking email follows if they pick a time.'
+                      }) })
+      .catch(function () {})
+      .then(function () { clearTimeout(timer); if (f.style.display !== 'none') next(); });
+  });
+})();
 </script>
         
       </div>
@@ -1423,7 +1498,7 @@ window.addEventListener('pageshow', function () {
 // Static site: the fallback booking form is emailed to Statli via FormSubmit
 // (no server), and the visitor stays on the page.
 (function () {
-  var f = document.querySelector('form.book:not(#waitlist-form)');
+  var f = document.querySelector('form.book:not(#waitlist-form):not(#lead-form)');
   if (!f) return;
   f.addEventListener('submit', function (e) {
     e.preventDefault();

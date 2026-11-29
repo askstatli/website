@@ -1802,3 +1802,13 @@ h3, h4 { letter-spacing: -0.005em; }
 .hero-trust span { display: inline-flex; align-items: center; gap: .4rem; }
 .hero-trust span::before { content: ""; width: 14px; height: 14px; flex: none;
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311785f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+
+/* Booking step indicator (templates/_calembed.html). */
+.lead-step { display: flex; align-items: center; gap: .55rem; margin: 0 0 1.1rem;
+             font-weight: 700; color: var(--ink); }
+.lead-step span:first-child { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
+             border-radius: 50%; background: var(--accent); color: #fff; font-size: .85rem; }
+.lead-step span.done { background: var(--accent-soft); color: var(--accent); }
+.lead-step-next, .lead-step-on { margin-left: auto; font-weight: 600; font-size: .9rem; }
+.lead-step-next { color: var(--ink-3); }
+.lead-step-on { color: var(--accent); }
