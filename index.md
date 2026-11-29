@@ -31,6 +31,7 @@ Statli has no public API or self-serve signup. To start, the clinic owner books 
 - Paying annually: two months free, and the setup fee is waived
 - Every plan: 30-day money-back guarantee from go-live
 - 7+ chiropractors: get in touch
+- Founding offer (launch, first 20 clinics): 30% off any plan for as long as the clinic stays subscribed, and no setup fee on monthly or annual
 
 ## Pages
 

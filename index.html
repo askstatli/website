@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=a8fbca0c">
+<link rel="stylesheet" href="/static/css/site.css?v=11e0d3d9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -650,28 +650,38 @@
     </div>
 
     
+    <div class="founding">
+      <p class="founding-tag">Founding offer</p>
+      <p><strong>30% off any plan, for as long as you stay.</strong>
+         No setup fee, whether you pay monthly or annually. Limited to the first
+         20 clinics.</p>
+    </div>
+    
+
+    
     <div class="billing-row">
       <p class="billing-ask" id="billing-ask">How would you like to pay?</p>
       <div class="billing" role="group" aria-labelledby="billing-ask">
         <span class="billing-thumb" aria-hidden="true"></span>
         <button type="button" class="billing-opt" data-billing="monthly" aria-pressed="false">Monthly</button>
         <button type="button" class="billing-opt is-on" data-billing="annual" aria-pressed="true">
-          Annual <span class="billing-save">2 months free · $0 setup</span>
+          Annual <span class="billing-save">2 months free</span>
         </button>
       </div>
     </div>
 
     
-    <div class="plans is-annual" data-reveal>
+    <div class="plans is-annual is-founding" data-reveal>
       
       <div class="plan">
         
         <h3>Solo</h3>
         <p class="plan-fit">1 chiropractor</p>
         
-        <p class="plan-price"><span class="money" data-monthly="$99" data-annual="$85">$85</span> <span class="per">/ month ex GST</span></p>
-        <p class="plan-bill" data-monthly="billed monthly" data-annual="billed $990 a year ex GST">billed $990 a year ex GST</p>
-        <p class="plan-setup">plus <span class="setup-was">$299</span> <span class="setup-free">$0</span> one-off setup ex GST<span class="setup-free-note">, waived when you pay annually</span></p>
+        <p class="plan-was"><s><span data-monthly="$99" data-annual="$85">$85</span> / month</s> <span class="plan-off">30% off</span></p>
+        <p class="plan-price"><span class="money" data-monthly="$69" data-annual="$57">$57</span> <span class="per">/ month ex GST</span></p>
+        <p class="plan-bill" data-monthly="billed monthly, locked in" data-annual="billed $693 a year, locked in">billed $693 a year, locked in</p>
+        <p class="plan-setup is-free">plus <s>$299</s> <strong>$0</strong> setup, founding offer</p>
         
         <a class="btn btn-ghost" href="/#book">Book a free 10-min demo</a>
       </div>
@@ -681,9 +691,10 @@
         <h3>Practice</h3>
         <p class="plan-fit">2–3 chiropractors</p>
         
-        <p class="plan-price"><span class="money" data-monthly="$149" data-annual="$125">$125</span> <span class="per">/ month ex GST</span></p>
-        <p class="plan-bill" data-monthly="billed monthly" data-annual="billed $1,490 a year ex GST">billed $1,490 a year ex GST</p>
-        <p class="plan-setup">plus <span class="setup-was">$399</span> <span class="setup-free">$0</span> one-off setup ex GST<span class="setup-free-note">, waived when you pay annually</span></p>
+        <p class="plan-was"><s><span data-monthly="$149" data-annual="$125">$125</span> / month</s> <span class="plan-off">30% off</span></p>
+        <p class="plan-price"><span class="money" data-monthly="$104" data-annual="$86">$86</span> <span class="per">/ month ex GST</span></p>
+        <p class="plan-bill" data-monthly="billed monthly, locked in" data-annual="billed $1,043 a year, locked in">billed $1,043 a year, locked in</p>
+        <p class="plan-setup is-free">plus <s>$399</s> <strong>$0</strong> setup, founding offer</p>
         
         <a class="btn btn-primary" href="/#book">Book a free 10-min demo</a>
       </div>
@@ -693,9 +704,10 @@
         <h3>Clinic</h3>
         <p class="plan-fit">4–6 chiropractors</p>
         
-        <p class="plan-price"><span class="money" data-monthly="$229" data-annual="$191">$191</span> <span class="per">/ month ex GST</span></p>
-        <p class="plan-bill" data-monthly="billed monthly" data-annual="billed $2,290 a year ex GST">billed $2,290 a year ex GST</p>
-        <p class="plan-setup">plus <span class="setup-was">$499</span> <span class="setup-free">$0</span> one-off setup ex GST<span class="setup-free-note">, waived when you pay annually</span></p>
+        <p class="plan-was"><s><span data-monthly="$229" data-annual="$191">$191</span> / month</s> <span class="plan-off">30% off</span></p>
+        <p class="plan-price"><span class="money" data-monthly="$160" data-annual="$133">$133</span> <span class="per">/ month ex GST</span></p>
+        <p class="plan-bill" data-monthly="billed monthly, locked in" data-annual="billed $1,603 a year, locked in">billed $1,603 a year, locked in</p>
+        <p class="plan-setup is-free">plus <s>$499</s> <strong>$0</strong> setup, founding offer</p>
         
         <a class="btn btn-ghost" href="/#book">Book a free 10-min demo</a>
       </div>
@@ -783,7 +795,8 @@
            locations and appointment types; configuring ROF and progress-exam stages to match
            how you book them; setting weekly goals; validating the first month of numbers
            against a period you already know; and training your team. It's my time, not a licence fee,
-           and it's waived when you pay annually.</p>
+           and it's waived when you pay annually. Under the founding offer there's
+           no setup fee at all, monthly or annual.</p>
       </details>
       <details>
         <summary>How long am I locked in?</summary>

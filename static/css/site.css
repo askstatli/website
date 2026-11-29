@@ -1821,3 +1821,23 @@ h3, h4 { letter-spacing: -0.005em; }
 }
 .plan-more p { margin: 0; font-size: .98rem; color: var(--ink-2); }
 .plan-more .btn { flex: none; }
+
+/* Founding offer (FOUNDING_OFFER in app.py). */
+.founding {
+  margin: 0 auto 1.4rem; max-width: 46rem; padding: 1rem 1.25rem; text-align: center;
+  border: 1.5px solid var(--accent); border-radius: var(--r);
+  background: var(--accent-soft);
+}
+.founding p { margin: 0; color: var(--ink-2); }
+.founding p strong { color: var(--ink); }
+.founding .founding-tag {
+  display: inline-block; margin-bottom: .45rem; padding: .2rem .65rem; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: .74rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.plan-was { margin: .8rem 0 -.5rem; font-size: .92rem; color: var(--ink-3); }
+.plan-was s { text-decoration-thickness: 1.5px; }
+.plan-off { margin-left: .35rem; padding: .1rem .45rem; border-radius: 999px;
+            background: var(--spark); color: #fff; font-size: .72rem; font-weight: 700; }
+.plan-setup.is-free s { text-decoration-thickness: 1.5px; }
+.plan-setup.is-free strong { color: var(--accent); }
