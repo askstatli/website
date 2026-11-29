@@ -26,10 +26,11 @@ Statli has no public API or self-serve signup. To start, the clinic owner books 
 ## Pricing (AUD, excluding GST)
 
 - Solo, 1 chiropractor: $99 per month, $299 one-off setup
-- Practice, 2-4 chiropractors: $149 per month, $399 one-off setup
+- Practice, 2-3 chiropractors: $149 per month, $399 one-off setup
+- Clinic, 4-6 chiropractors: $229 per month, $499 one-off setup
 - Paying annually: two months free, and the setup fee is waived
 - Every plan: 30-day money-back guarantee from go-live
-- Group, 5+ chiropractors: quoted
+- 7+ chiropractors or more than one site: get in touch
 
 ## Pages
 
