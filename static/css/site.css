@@ -1753,15 +1753,6 @@ h3, h4 { letter-spacing: -0.005em; }
 @media (max-width: 400px) { .billing-row .billing-save { font-size: .62rem; padding: .12rem .35rem; } }
 .incl-note { display: block; font-size: .8rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
 
-/* Slim enquiry strip under the three plan cards, for 7+ chiropractors. */
-.plan-more {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .75rem 1.2rem; margin: 1.1rem 0 0; padding: .85rem 1.25rem;
-  border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface);
-}
-.plan-more p { margin: 0; font-size: .98rem; color: var(--ink-2); }
-.plan-more .btn { flex: none; }
-
 /* 30-day money-back guarantee, under the plan cards. */
 .guarantee { display: flex; align-items: flex-start; gap: .7rem; max-width: 46rem; margin: 1.6rem auto 0;
   padding: .9rem 1.1rem; border: 1.5px solid var(--accent); border-radius: var(--r);
@@ -1821,3 +1812,12 @@ h3, h4 { letter-spacing: -0.005em; }
 .lead-step-next, .lead-step-on { margin-left: auto; font-weight: 600; font-size: .9rem; }
 .lead-step-next { color: var(--ink-3); }
 .lead-step-on { color: var(--accent); }
+
+/* Slim enquiry strip under the three plan cards, for 7+ chiropractors. */
+.plan-more {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.2rem; margin: 1.1rem 0 0; padding: .85rem 1.25rem;
+  border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface);
+}
+.plan-more p { margin: 0; font-size: .98rem; color: var(--ink-2); }
+.plan-more .btn { flex: none; }
