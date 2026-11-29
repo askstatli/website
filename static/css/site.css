@@ -1859,8 +1859,10 @@ h3, h4 { letter-spacing: -0.005em; }
 .lp-nav .brand { text-decoration: none; }
 .lp-hero { padding-bottom: 0; }
 .lp-hero .founding-pill { cursor: default; }
-.lp-shot { display: flex; justify-content: center; margin-top: 2rem; overflow: hidden; max-height: 460px; }
-.lp-shot img { width: min(300px, 70vw); height: auto; border-radius: 28px 28px 0 0;
+/* align-items: flex-start, or the flex row stretches the image to the box's
+   460px height while its width stays fixed: a squashed phone. */
+.lp-shot { display: flex; justify-content: center; align-items: flex-start; margin-top: 2rem; overflow: hidden; max-height: 460px; }
+.lp-shot img { flex: none; width: min(300px, 70vw); height: auto; border-radius: 28px 28px 0 0;
   box-shadow: 0 24px 60px -20px rgba(14,28,24,.45); border: 8px solid #14181f; border-bottom: 0; }
 .lp-h2 { text-align: center; font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom: 1.6rem; text-wrap: balance; }
 .lp-list { max-width: 44rem; margin: 0 auto; padding: 0; list-style: none; counter-reset: lp; display: grid; gap: 1rem; }
