@@ -1045,14 +1045,25 @@
 })(window, "https://app.cal.com/embed/embed.js", "init");
 
 
+// "0412 345 678", "61412345678" or "+61 412..." -> "+61412345678".
+function toE164(raw) {
+  var plus = /^\s*\+/.test(raw), d = (raw || '').replace(/\D/g, '');
+  if (plus) return '+' + d;
+  if (d.indexOf('0') === 0) return '+61' + d.slice(1);
+  if (d.indexOf('61') === 0) return '+' + d;
+  return d ? '+61' + d : '';
+}
+
 function startCalendar(lead) {
 Cal("init", { origin: "https://cal.com" });
 
 Cal("inline", {
   elementOrSelector: "#cal-inline",
   calLink: "statli/discovery-call",
+  // Cal.com's phone field (attendeePhoneNumber) only takes the +61 form.
   config: { layout: "month_view", name: lead.name, email: lead.email,
-            notes: "Clinic: " + lead.clinic + ". Mobile: " + lead.phone }
+            attendeePhoneNumber: toE164(lead.phone),
+            notes: "Clinic: " + lead.clinic }
 });
 
 // Match the site rather than Cal's defaults. Always light, like the site
