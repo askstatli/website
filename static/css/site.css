@@ -1854,3 +1854,31 @@ h3, h4 { letter-spacing: -0.005em; }
 .founding-pill strong { color: var(--spark); }
 @media (max-width: 700px) { .founding-pill { font-size: .84rem; } }
 .founding .founding-head, .founding p { text-wrap: balance; }
+
+/* ── Meta ads landing page (templates/founding.html) ─────────────────────── */
+.lp-nav .brand { text-decoration: none; }
+.lp-hero { padding-bottom: 0; }
+.lp-hero .founding-pill { cursor: default; }
+.lp-shot { display: flex; justify-content: center; margin-top: 2rem; overflow: hidden; max-height: 460px; }
+.lp-shot img { width: min(300px, 70vw); height: auto; border-radius: 28px 28px 0 0;
+  box-shadow: 0 24px 60px -20px rgba(14,28,24,.45); border: 8px solid #14181f; border-bottom: 0; }
+.lp-h2 { text-align: center; font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom: 1.6rem; text-wrap: balance; }
+.lp-list { max-width: 44rem; margin: 0 auto; padding: 0; list-style: none; counter-reset: lp; display: grid; gap: 1rem; }
+.lp-list li { counter-increment: lp; position: relative; padding: 1.1rem 1.2rem 1.1rem 3.6rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); color: var(--ink-2); }
+.lp-list li::before { content: counter(lp); position: absolute; left: 1.1rem; top: 1.05rem;
+  width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--spark); color: #fff; font-weight: 700; font-size: .9rem; }
+.lp-list strong { color: var(--ink); display: block; margin-bottom: .2rem; }
+.lp-quotes { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 60rem;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.lp-quotes .voice-card { width: auto; }
+.lp-prices { list-style: none; padding: 0; margin: 1.2rem auto 0; max-width: 46rem; display: grid; gap: .6rem; }
+.lp-prices li { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .85rem 1.2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
+.lp-plan { font-weight: 700; color: var(--ink); }
+.lp-plan small { display: block; font-weight: 400; color: var(--ink-3); font-size: .85rem; }
+.lp-price s { color: var(--ink-3); margin-right: .3rem; }
+.lp-price strong { font-family: var(--heading); font-size: 1.35rem; color: var(--ink); }
+.lp-small { max-width: 46rem; margin: .9rem auto 0; text-align: center; font-size: .88rem; color: var(--ink-3); }
+.lp-book { max-width: 820px; }
