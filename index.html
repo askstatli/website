@@ -34,6 +34,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/css/site.css?v=5895f268">
+<!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
+     portfolio; never Rise's). Loads only on askstatli.com, so local previews
+     don't send events. Events: PageView here; Lead when someone gives their
+     details to book (_calembed.html, and the fallback form); Schedule when a
+     Cal.com booking is confirmed. Covered by the privacy policy (legal.py). -->
+<script>
+if (/(^|\.)askstatli\.com$/.test(location.hostname)) {
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1994398044869315');
+fbq('track', 'PageView');
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1095,6 +1114,16 @@ Cal("inline", {
 
 // Match the site rather than Cal's defaults. Always light, like the site
 // (it no longer follows the viewer's dark-mode setting).
+// A confirmed booking is the conversion the ads optimise for. Both event
+// names are registered (older and newer embeds), counted once.
+var _scheduled = false;
+function _onBooked() {
+  if (_scheduled) return; _scheduled = true;
+  if (window.fbq) fbq('track', 'Schedule');
+}
+Cal("on", { action: "bookingSuccessfulV2", callback: _onBooked });
+Cal("on", { action: "bookingSuccessful", callback: _onBooked });
+
 Cal("ui", {
   // The event title and description are already beside the calendar on the page.
   hideEventTypeDetails: true,
@@ -1130,6 +1159,7 @@ setTimeout(function () {
     var d = new FormData(f), get = function (k) { return (d.get(k) || '').toString().trim(); };
     var lead = { name: get('name'), clinic: get('clinic'), email: get('email'), phone: get('phone') };
     if (!lead.name || !lead.clinic || !lead.email || !lead.phone) return;
+    if (window.fbq && !get('website')) fbq('track', 'Lead');
     function next() {
       f.style.display = 'none';
       var step = document.getElementById('cal-step');
@@ -1561,6 +1591,7 @@ window.addEventListener('pageshow', function () {
       }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {
+        if (window.fbq) fbq('track', 'Lead');
         f.style.display = 'none';
         var ok = document.createElement('div');
         ok.className = 'flash';
