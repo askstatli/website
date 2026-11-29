@@ -30,7 +30,7 @@ Statli has no public API or self-serve signup. To start, the clinic owner books 
 - Clinic, 4-6 chiropractors: $229 per month, $499 one-off setup
 - Paying annually: two months free, and the setup fee is waived
 - Every plan: 30-day money-back guarantee from go-live
-- 7+ chiropractors or more than one site: get in touch
+- 7+ chiropractors: get in touch
 
 ## Pages
 

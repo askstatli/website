@@ -1753,7 +1753,7 @@ h3, h4 { letter-spacing: -0.005em; }
 @media (max-width: 400px) { .billing-row .billing-save { font-size: .62rem; padding: .12rem .35rem; } }
 .incl-note { display: block; font-size: .8rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
 
-/* Slim enquiry strip under the three plan cards, for 7+ or multi-site clinics. */
+/* Slim enquiry strip under the three plan cards, for 7+ chiropractors. */
 .plan-more {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .75rem 1.2rem; margin: 1.1rem 0 0; padding: .85rem 1.25rem;
