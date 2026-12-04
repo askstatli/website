@@ -1889,3 +1889,38 @@ h3, h4 { letter-spacing: -0.005em; }
 .lp-spots { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .lp-proof { padding-top: clamp(2.2rem, 4.5vw, 3.2rem); }
 .lp-proof .founder { margin-top: 0; }
+
+/* ── Hero video (2026-12-04): the launch video in place of the devices ── */
+.hero-video {
+  position: relative;
+  width: min(100% - 3rem, 1100px);
+  margin: clamp(2.2rem, 4vw, 3.4rem) auto clamp(2.2rem, 4vw, 3.2rem);
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b5a47 url("/static/img/hero_poster.jpg") center / cover no-repeat;
+  box-shadow: 0 30px 80px rgba(14, 28, 24, .28), 0 4px 14px rgba(14, 28, 24, .14);
+}
+.hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.hero-video .hv-play {
+  position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .95); color: var(--accent); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .3); transition: transform .2s var(--ease-out);
+}
+.hero-video .hv-play svg { width: 40px; height: 40px; fill: currentColor; margin-left: 5px; }
+.hero-video .hv-play:hover { transform: scale(1.06); }
+.hero-video .hv-sound {
+  position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: .5rem; /* top: clear of the captions */
+  border: 0; border-radius: 999px; padding: .62rem 1.05rem; cursor: pointer;
+  background: rgba(255, 255, 255, .95); color: var(--accent);
+  font: 600 .95rem/1 var(--body); box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+.hero-video .hv-sound svg { width: 20px; height: 20px; fill: currentColor; }
+.hero-video [hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .hero-video { width: calc(100% - 2rem); border-radius: 12px; }
+  .hero-video .hv-play { width: 68px; height: 68px; }
+  .hero-video .hv-play svg { width: 30px; height: 30px; }
+  .hero-video .hv-sound { left: 10px; top: 10px; padding: .5rem .85rem; font-size: .85rem; }
+}

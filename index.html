@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=03beb955">
+<link rel="stylesheet" href="/static/css/site.css?v=dacb038d">
 <!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
      portfolio; never Rise's). Loads only on askstatli.com, so local previews
      don't send events. Events: PageView here; Lead when someone gives their
@@ -111,27 +111,45 @@ fbq('track', 'PageView');
   </div>
 
   
-  <div class="hero-stage">
-    <figure class="devices">
-      <div class="laptop">
-        <div class="laptop-lid">
-          <img src="/static/img/demo_laptop.jpg?v=92d0a37d"
-               width="1600" height="1000" fetchpriority="high"
-               alt="Team overview on a laptop: new patients, second visit rate, care plan conversion, still in care, patient visit average and total revenue, above weekly patient and revenue charts.">
-        </div>
-        <div class="laptop-base" aria-hidden="true"></div>
-      </div>
-
-      <div class="phone">
-        <div class="phone-bezel">
-          <span class="phone-island" aria-hidden="true"></span>
-          <img src="/static/img/demo_phone.jpg?v=610f476d"
-               width="1170" height="2393" loading="lazy"
-               alt="The same team overview on a phone, with the KPI cards stacked into a single column.">
-        </div>
-      </div>
-    </figure>
+  
+  <div class="hero-video" id="hero-video">
+    <video muted playsinline loop preload="none"
+           poster="/static/img/hero_poster.jpg"
+           data-src-sm="/static/video/statli-launch-720.mp4"
+           data-src-lg="/static/video/statli-launch-1080.mp4"
+           aria-label="Statli launch video: the owners explain what they built, then a tour of the dashboard on a phone and a laptop."></video>
+    <button type="button" class="hv-play" aria-label="Play the video with sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button type="button" class="hv-sound" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Tap for sound
+    </button>
   </div>
+  <script>
+  (function () {
+    var box = document.getElementById("hero-video"); if (!box) return;
+    var v = box.querySelector("video"), play = box.querySelector(".hv-play"), sound = box.querySelector(".hv-sound");
+    var small = window.matchMedia("(max-width: 900px)").matches;
+    v.src = small ? v.dataset.srcSm : v.dataset.srcLg;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                (navigator.connection && navigator.connection.saveData);
+    function withSound() {
+      v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true;
+      sound.hidden = true; play.hidden = true;
+      v.play();
+    }
+    play.addEventListener("click", withSound);
+    sound.addEventListener("click", withSound);
+    // The buttons follow what the video is actually doing.
+    v.addEventListener("playing", function () { play.hidden = true; sound.hidden = !v.muted; });
+    v.addEventListener("pause", function () { if (!v.ended && v.muted) play.hidden = false; });
+    if (still) return;  // cover + play button only
+    v.preload = "auto";
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* autoplay blocked: the play button stays */ });
+  })();
+  </script>
 
   
   
