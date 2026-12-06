@@ -1947,3 +1947,40 @@ h3, h4 { letter-spacing: -0.005em; }
   .hero-video .hv-sound .hv-sound-short { display: inline; }
   .hero-video .hv-sound svg { width: 16px; height: 16px; }
 }
+
+/* Phones (2026-12-06): no list under the screenshots; tapping a number opens
+   the zoom card (.zoom-sheet) with that part at a readable size. */
+@media (max-width: 700px) {
+  .annot-legend { display: none !important; }
+  .pin { width: 26px; height: 26px; font-size: .74rem; }
+}
+.zoom-sheet {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(10, 22, 18, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.zoom-sheet[hidden] { display: none; }
+html.zs-lock, html.zs-lock body { overflow: hidden; }
+.zs-card {
+  position: relative; width: min(100%, 560px); background: var(--surface); border-radius: var(--r-lg);
+  padding: 2.9rem .8rem 1rem; box-shadow: 0 24px 60px -16px rgba(0, 0, 0, .55);
+  animation: zs-in .22s var(--ease-out);
+}
+@keyframes zs-in { from { transform: scale(.94); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zs-card { animation: none; } }
+.zs-close {
+  position: absolute; top: .45rem; right: .45rem; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.zs-view { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  border-radius: 10px; box-shadow: 0 0 0 2px var(--warn); }
+.zs-canvas { position: relative; overflow: hidden; margin: 0 auto; background: #fff; }
+.zs-canvas img { position: absolute; max-width: none; height: auto; display: block; }
+.zs-text { margin: .9rem .3rem 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.zs-text strong { color: var(--ink); }
+.zs-nav { display: flex; align-items: center; justify-content: space-between; margin-top: .9rem; }
+.zs-nav button {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--surface);
+  color: var(--ink); font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.zs-nav button:disabled { opacity: .3; cursor: default; }
+.zs-count { font-family: var(--mono); font-size: .85rem; color: var(--ink-3); }

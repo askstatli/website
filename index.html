@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=2cbdd5bb">
+<link rel="stylesheet" href="/static/css/site.css?v=d29a3b44">
 <!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
      portfolio; never Rise's). Loads only on askstatli.com, so local previews
      don't send events. Events: PageView here; Lead when someone gives their
@@ -117,8 +117,8 @@ fbq('track', 'PageView');
   <div class="hero-video" id="hero-video">
     <video muted playsinline loop preload="none"
            poster="/static/img/hero_poster.jpg"
-           data-src-sm="/static/video/statli-launch-v34-720.mp4"
-           data-src-lg="/static/video/statli-launch-v34-1080.mp4"
+           data-src-sm="/static/video/statli-launch-v35-720.mp4"
+           data-src-lg="/static/video/statli-launch-v35-1080.mp4"
            aria-label="Statli launch video: the owners explain what they built, then a tour of the dashboard on a phone and a laptop."></video>
     <button type="button" class="hv-play" aria-label="Play the video with sound">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -344,7 +344,7 @@ fbq('track', 'PageView');
         
       </div>
       <div class="annot-tip" role="tooltip" hidden></div>
-      <figcaption class="shot-cap annot-hint"><span class="hint-hover">Hover over a number to see what each part shows.</span><span class="hint-tap">Tap a number, or read them all below.</span></figcaption>
+      <figcaption class="shot-cap annot-hint"><span class="hint-hover">Hover over a number to see what each part shows.</span><span class="hint-tap">Tap a number to zoom in on it.</span></figcaption>
       
       <ol class="annot-legend">
         <li><strong>Pick the period.</strong> The last 7, 30, 90 or 180 days, or the year so far. This is the year so far.</li><li><strong>Things to focus on.</strong> What&#39;s slipping, what&#39;s going well and what to do about it, with the patients behind every number.</li><li><strong>310 new patients</strong> arrived. 94.5% of those who booked turned up.</li><li><strong>245 came back</strong> for a second visit: 80% of those who arrived.</li><li><strong>218 took a care plan:</strong> 70% of his new patients, 91% of those who came back.</li><li><strong>168 are still in care:</strong> 77% of everyone who started a plan.</li><li><strong>Every week against his own goals.</strong> Green where he hit them, red where he didn&#39;t.</li>
@@ -377,7 +377,7 @@ fbq('track', 'PageView');
         
       </div>
       <div class="annot-tip" role="tooltip" hidden></div>
-      <figcaption class="shot-cap annot-hint"><span class="hint-hover">Hover over a number to see what each part shows.</span><span class="hint-tap">Tap a number, or read them all below.</span></figcaption>
+      <figcaption class="shot-cap annot-hint"><span class="hint-hover">Hover over a number to see what each part shows.</span><span class="hint-tap">Tap a number to zoom in on it.</span></figcaption>
       
       <ol class="annot-legend">
         <li><strong>The tallest bar is visit 0.</strong> 14 patients accepted a care plan and never came to a single care visit.</li><li><strong>15 more are at risk right now:</strong> on a plan, but gone quiet.</li><li><strong>Every one of them by name,</strong> with their last visit, so reception can call them this week.</li>
@@ -390,9 +390,7 @@ fbq('track', 'PageView');
       <h3 class="peak-line">John doesn't lose patients halfway through care. He loses them <span class="hl hl-warm">the moment they say yes.</span></h3>
       <div class="peak-body">
         <p>His biggest drop-off is straight after the report of findings, before care has even started.
-           So that's where his training goes: the new patient consultation and report of findings,
-           so patients leave engaged and committed, not just booked. You see it as the owner, he
-           sees it as the chiropractor, and next month the same chart shows whether it worked.</p>
+           So that's where his training goes.</p>
         <a class="btn btn-primary btn-lg" href="/#book">Book a free 10-min demo</a>
       </div>
     </div>
@@ -1343,6 +1341,75 @@ var whenMostlyShown = (function () {
   var narrow = window.matchMedia('(max-width: 700px)');
   var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  /* Phones (2026-12-06): the screenshot is ~340px wide there, too small to
+     read even when a part is lit. Tapping a number opens a card with that
+     part cropped out at a readable size (wide parts swipe sideways), its
+     explanation underneath and arrows to step through the numbers. */
+  var zoom = (function () {
+    var el = document.createElement('div');
+    el.className = 'zoom-sheet'; el.hidden = true;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = '<div class="zs-card"><button type="button" class="zs-close" aria-label="Close">&times;</button>' +
+      '<div class="zs-view"><div class="zs-canvas"></div></div><p class="zs-text"></p>' +
+      '<div class="zs-nav"><button type="button" class="zs-prev" aria-label="Previous">&lsaquo;</button>' +
+      '<span class="zs-count"></span><button type="button" class="zs-next" aria-label="Next">&rsaquo;</button></div></div>';
+    document.body.appendChild(el);
+    var view = el.querySelector('.zs-view'), canvas = el.querySelector('.zs-canvas'),
+        text = el.querySelector('.zs-text'), count = el.querySelector('.zs-count'),
+        cur = null;
+    // A thin part (one bar) gets some of its surroundings, so its axis and
+    // labels come with it rather than one bar blown up.
+    function widen(a) {
+      var minW = 24, minH = 30;
+      if (a[2] < minW) { a[0] = Math.max(0, Math.min(100 - minW, a[0] + a[2] / 2 - minW / 2)); a[2] = minW; }
+      if (a[3] < minH) { a[1] = Math.max(0, Math.min(100 - minH, a[1] + a[3] / 2 - minH / 2)); a[3] = minH; }
+      return a;
+    }
+    function render() {
+      var fig = cur.fig, pin = cur.pins[cur.i], img = fig.querySelector('.annot-img > img'),
+          nw = +img.getAttribute('width'), nh = +img.getAttribute('height'),
+          a = widen(pin.getAttribute('data-area').split(',').map(Number)),
+          pad = 1.5, hasPanel = !!pin.getAttribute('data-panel'),
+          l = Math.max(0, a[0] - pad), t = Math.max(0, a[1] - pad),
+          // A dropdown panel ends at its own bottom edge, not the screenshot's.
+          r = Math.min(100, a[0] + a[2] + pad), b = Math.min(100, a[1] + a[3] + (hasPanel ? 0 : pad)),
+          ax = l / 100 * nw, ay = t / 100 * nh, aw = (r - l) / 100 * nw, ah = (b - t) / 100 * nh,
+          vw = view.clientWidth, vh = window.innerHeight * 0.52,
+          fit = Math.min(vw / aw, vh / ah),
+          // Text in these screenshots reads from about 60% size: below
+          // that, keep 60% and let it scroll sideways.
+          sc = fit >= 0.6 ? Math.min(fit, 1.4) : Math.min(0.6, vh / ah);
+      var html = '<img src="' + img.currentSrc + '" alt="" style="width:' + nw * sc + 'px;left:' + -ax * sc + 'px;top:' + -ay * sc + 'px">';
+      var pid = pin.getAttribute('data-panel');
+      if (pid) {
+        var pan = fig.querySelector('.drop-panel[data-panel="' + pid + '"]');
+        if (pan) html += '<img src="' + (pan.currentSrc || pan.src) + '" alt="" style="width:' + 0.8 * nw * sc + 'px;left:' + (0.18 * nw - ax) * sc + 'px;top:' + (0.214 * nh - ay) * sc + 'px">';
+      }
+      canvas.innerHTML = html;
+      canvas.style.width = aw * sc + 'px'; canvas.style.height = ah * sc + 'px';
+      view.scrollLeft = 0;
+      text.innerHTML = '<strong>' + esc(pin.getAttribute('data-title')) + '</strong> ' + esc(pin.getAttribute('data-body'));
+      count.textContent = (cur.i + 1) + ' of ' + cur.pins.length;
+      el.querySelector('.zs-prev').disabled = cur.i === 0;
+      el.querySelector('.zs-next').disabled = cur.i === cur.pins.length - 1;
+      fig.classList.add('was-used');
+    }
+    function close() { el.hidden = true; document.documentElement.classList.remove('zs-lock'); if (cur && cur.back) cur.back.focus({ preventScroll: true }); cur = null; }
+    el.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === el) close(); });
+    el.querySelector('.zs-close').addEventListener('click', close);
+    el.querySelector('.zs-prev').addEventListener('click', function () { if (cur.i > 0) { cur.i--; render(); } });
+    el.querySelector('.zs-next').addEventListener('click', function () { if (cur.i < cur.pins.length - 1) { cur.i++; render(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) close(); });
+    return {
+      open: function (fig, pins, i) {
+        cur = { fig: fig, pins: pins, i: i, back: pins[i] };
+        el.hidden = false; document.documentElement.classList.add('zs-lock');
+        render();
+        el.querySelector('.zs-close').focus({ preventScroll: true });
+      }
+    };
+  })();
+
   document.querySelectorAll('[data-annot]').forEach(function (fig) {
     var box = fig.querySelector('.annot-img'), spot = box.querySelector('.spot'),
         tip = fig.querySelector('.annot-tip'),
@@ -1412,11 +1479,12 @@ var whenMostlyShown = (function () {
     pins.forEach(function (pin) {
       pin.addEventListener('mouseenter', function () { if (!pinned) show(pin); });
       pin.addEventListener('mouseleave', function () { if (!pinned) hide(); });
-      pin.addEventListener('focus', function () { show(pin); });
+      pin.addEventListener('focus', function () { if (!narrow.matches) show(pin); });
       pin.addEventListener('blur', function () { if (!pinned) hide(); });
       pin.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (mouse.matches) return;          // a mouse hovers; only touch taps hold it open
+        if (mouse.matches) return;
+        if (narrow.matches) { zoom.open(fig, pins, pins.indexOf(pin)); return; }          // a mouse hovers; only touch taps hold it open
         if (pinned && active === pin) { hide(); return; }
         pinned = true; show(pin);
       });
