@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=dacb038d">
+<link rel="stylesheet" href="/static/css/site.css?v=a3008c68">
 <!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
      portfolio; never Rise's). Loads only on askstatli.com, so local previews
      don't send events. Events: PageView here; Lead when someone gives their
@@ -96,13 +96,14 @@ fbq('track', 'PageView');
     <a class="founding-pill" href="#pricing"><strong>Founding offer:</strong> 30% off for the first 20 clinics<span aria-hidden="true"> →</span></a>
     <h1>Every practice has <span style="white-space:nowrap">blind spots.</span><br> <span class="hl">Let's find yours.</span></h1>
     <p class="hero-sub">Which patients are quietly dropping out of care, which chiropractor is losing them,
-       and at what stage. Statli shows you: the tool behind a million-dollar practice.</p>
+       and at what stage.<span class="hide-sm"> Statli shows you: the tool behind a million-dollar practice.</span></p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" href="/#book">Book a free 10-min demo</a>
       <a class="btn btn-ghost btn-lg" href="#story">See it in action</a>
     </div>
-    <p class="hero-trust"><span>Free 10-min demo</span><span>No lock-in</span><span>30-day money-back guarantee</span></p>
-    <p class="hero-for">
+    
+    <p class="hero-trust hero-top-only"><span>Free 10-min demo</span><span>No lock-in</span><span>30-day money-back guarantee</span></p>
+    <p class="hero-for hero-top-only">
       <span class="hero-for-lead">Built for</span>
       <span class="hero-for-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>the owner</span>
       <span class="hero-for-and">and</span>
@@ -124,7 +125,7 @@ fbq('track', 'PageView');
     </button>
     <button type="button" class="hv-sound" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Tap for sound
+      <span class="hv-sound-long">Tap for sound</span><span class="hv-sound-short">Sound</span>
     </button>
   </div>
   <script>
@@ -151,6 +152,17 @@ fbq('track', 'PageView');
     if (p && p.catch) p.catch(function () { /* autoplay blocked: the play button stays */ });
   })();
   </script>
+
+  
+  <div class="wrap hero-below-video">
+    <p class="hero-for">
+      <span class="hero-for-lead">Built for</span>
+      <span class="hero-for-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>the owner</span>
+      <span class="hero-for-and">and</span>
+      <span class="hero-for-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>the practitioner</span>
+    </p>
+    <p class="hero-trust"><span>Free 10-min demo</span><span>No lock-in</span><span>30-day money-back guarantee</span></p>
+  </div>
 
   
   
