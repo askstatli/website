@@ -2014,3 +2014,9 @@ html.zs-lock, html.zs-lock body { overflow: hidden; }
 .lead-step .lead-num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
   margin-left: .5rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .85rem; }
 @media (max-width: 560px) { .lead-step-next { display: none; } }
+.quiz-foot { display: flex; align-items: center; margin-top: 1rem; }
+.quiz-foot .quiz-back { margin-top: 0; }
+.quiz-skip { margin-left: auto; padding: .4rem 0; background: none; border: 0; font: inherit;
+             font-size: .92rem; font-weight: 600; color: var(--ink-3); cursor: pointer;
+             text-decoration: underline; text-underline-offset: 3px; }
+.quiz-skip:hover { color: var(--accent); }

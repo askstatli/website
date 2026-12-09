@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=f3d43af7">
+<link rel="stylesheet" href="/static/css/site.css?v=9c12997e">
 <!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
      portfolio; never Rise's). Loads only on askstatli.com, so local previews
      don't send events. Events: PageView here; Lead when someone gives their
@@ -222,7 +222,10 @@ fbq('track', 'PageView');
       <legend id="quiz-title"></legend>
       <div class="quiz-opts" id="quiz-opts"></div>
     </fieldset>
-    <button type="button" class="quiz-back" id="quiz-back" hidden>&larr; Back</button>
+    <div class="quiz-foot">
+      <button type="button" class="quiz-back" id="quiz-back" hidden>&larr; Back</button>
+      <button type="button" class="quiz-skip" id="quiz-skip">Skip the questions &rarr;</button>
+    </div>
   </div>
 
   <form class="book lead-form" id="lead-form" data-endpoint="https://formsubmit.co/ajax/9f7d8fd2ce2f61e251e2bb71dd8958c7" hidden>
@@ -552,6 +555,10 @@ function quizNotes() {
   }
   function next() {
     if (i < QUIZ.length - 1) { i++; render(); opts.firstChild.focus({ preventScroll: true }); return; }
+    done();
+  }
+  // Skipping keeps whatever they've already answered.
+  function done() {
     document.getElementById('quiz-fill').style.width = '100%';
     box.hidden = true;
     var f = document.getElementById('lead-form');
@@ -560,6 +567,7 @@ function quizNotes() {
     f.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   back.addEventListener('click', function () { if (i > 0) { i--; render(); } });
+  document.getElementById('quiz-skip').addEventListener('click', done);
   render();
 })();
 
