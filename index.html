@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Nunito:wght@700&family=Sora:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=d29a3b44">
+<link rel="stylesheet" href="/static/css/site.css?v=f3d43af7">
 <!-- Meta Pixel (Statli's own dataset, "askstatli.com", in the Statli business
      portfolio; never Rise's). Loads only on askstatli.com, so local previews
      don't send events. Events: PageView here; Lead when someone gives their
@@ -902,8 +902,24 @@ fbq('track', 'PageView');
           
 
 <div class="cal-block">
-  <form class="book lead-form" id="lead-form" data-endpoint="https://formsubmit.co/ajax/9f7d8fd2ce2f61e251e2bb71dd8958c7">
-    <p class="lead-step"><span>1</span> Your details <span class="lead-step-next">2 Pick a time</span></p>
+  
+  <div class="quiz" id="quiz">
+    <p class="lead-step"><span>1</span> A few quick questions <span class="lead-step-next">2 Details · 3 Pick a time</span></p>
+    <div class="quiz-bar" aria-hidden="true"><i id="quiz-fill"></i></div>
+    <p class="quiz-count" id="quiz-count"></p>
+    <fieldset class="quiz-q" id="quiz-q">
+      <legend id="quiz-title"></legend>
+      <div class="quiz-opts" id="quiz-opts"></div>
+    </fieldset>
+    <button type="button" class="quiz-back" id="quiz-back" hidden>&larr; Back</button>
+  </div>
+
+  <form class="book lead-form" id="lead-form" data-endpoint="https://formsubmit.co/ajax/9f7d8fd2ce2f61e251e2bb71dd8958c7" hidden>
+    <p class="lead-step"><span class="done">&#10003;</span> Questions <span class="lead-num">2</span> Your details <span class="lead-step-next">3 Pick a time</span></p>
+    <div class="quiz-close">
+      <p>Most practice owners know their patient numbers and revenue. Far fewer can see where
+         patients drop off, or how each practitioner is really tracking. That's what we'll show you.</p>
+    </div>
     <div style="position:absolute;left:-9999px" aria-hidden="true">
       <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     </div>
@@ -931,7 +947,7 @@ fbq('track', 'PageView');
   </form>
 
   <div id="cal-step" hidden>
-    <p class="lead-step"><span class="done">&#10003;</span> Your details <span class="lead-step-on">2 Pick a time</span></p>
+    <p class="lead-step"><span class="done">&#10003;</span> Your details <span class="lead-step-on">3 Pick a time</span></p>
     <div id="cal-inline" class="cal-inline" data-cal-link="statli/discovery-call">
       <div class="cal-loading">
         <p class="label">Loading the calendar…</p>
@@ -1142,7 +1158,7 @@ Cal("inline", {
   // Cal.com's phone field (attendeePhoneNumber) only takes the +61 form.
   config: { layout: "month_view", name: lead.name, email: lead.email,
             attendeePhoneNumber: toE164(lead.phone),
-            notes: "Clinic: " + lead.clinic }
+            notes: "Clinic: " + lead.clinic + quizNotes() }
 });
 
 // Match the site rather than Cal's defaults. Always light, like the site
@@ -1180,7 +1196,63 @@ setTimeout(function () {
 }, 6000);
 }
 
-// Step 1: email the details to hello@, then show the calendar. The calendar
+// Step 1: the questions. One per screen; a tap answers and moves on.
+var QUIZ = [
+  { k: 'practitioners', q: 'How many practitioners work in your practice?',
+    o: ['Just me', '2–3', '4–6', '7–10', '11+'] },
+  { k: 'software', q: 'Which practice management software do you use?',
+    o: ['Cliniko', 'Practice Hub', 'Nookal', 'Halaxy', 'Something else'] },
+  { k: 'tracking', q: 'How do you currently track your practice statistics?',
+    o: ['Spreadsheets, by hand', 'Reports in my practice software', 'Another reporting platform',
+        'A mix of different methods', "I don't currently track them"] },
+  { k: 'access', q: 'How quickly could you find your key practice statistics right now?',
+    o: ['Under 60 seconds', '1–5 minutes', '5–15 minutes', 'More than 15 minutes',
+        "Honestly, I'm not sure where to find them"] },
+  { k: 'focus', q: "What's your biggest focus for the next 12 months?",
+    o: ['More new patients', 'Better patient retention', 'Better practitioner performance',
+        'Growing the team or opening another location', 'More revenue and profit'] }
+];
+var QUIZ_A = {};
+var QUIZ_LABEL = { practitioners: 'Practitioners', software: 'Software', tracking: 'Tracks stats',
+                   access: 'Time to find stats', focus: 'Biggest focus' };
+function quizNotes() {
+  var out = QUIZ.filter(function (x) { return QUIZ_A[x.k]; })
+                .map(function (x) { return QUIZ_LABEL[x.k] + ': ' + QUIZ_A[x.k]; });
+  return out.length ? '\n' + out.join('\n') : '';
+}
+(function () {
+  var box = document.getElementById('quiz');
+  if (!box) return;
+  var i = 0, opts = document.getElementById('quiz-opts'), back = document.getElementById('quiz-back');
+  function render() {
+    var x = QUIZ[i];
+    document.getElementById('quiz-title').textContent = x.q;
+    document.getElementById('quiz-count').textContent = 'Question ' + (i + 1) + ' of ' + QUIZ.length;
+    document.getElementById('quiz-fill').style.width = (i / QUIZ.length * 100) + '%';
+    opts.innerHTML = '';
+    x.o.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'quiz-opt'; b.textContent = o;
+      b.setAttribute('aria-pressed', QUIZ_A[x.k] === o ? 'true' : 'false');
+      b.addEventListener('click', function () { QUIZ_A[x.k] = o; next(); });
+      opts.appendChild(b);
+    });
+    back.hidden = i === 0;
+  }
+  function next() {
+    if (i < QUIZ.length - 1) { i++; render(); opts.firstChild.focus({ preventScroll: true }); return; }
+    document.getElementById('quiz-fill').style.width = '100%';
+    box.hidden = true;
+    var f = document.getElementById('lead-form');
+    f.hidden = false;
+    var n = f.querySelector('[name=name]'); if (n) n.focus({ preventScroll: true });
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  back.addEventListener('click', function () { if (i > 0) { i--; render(); } });
+  render();
+})();
+
+// Step 2: email the details to hello@, then show the calendar. The calendar
 // opens whether or not the email went through: a lost lead email must never
 // stop someone booking.
 (function () {
@@ -1202,6 +1274,8 @@ setTimeout(function () {
         var i = step.querySelector('form [name=' + k + ']');
         if (i && !i.value) i.value = lead[k];
       });
+      var sw = step.querySelector('form [name=software]'), swv = QUIZ_A.software;
+      if (sw && swv) sw.value = swv === 'Something else' ? 'Chiro8000 / other' : swv;
       startCalendar(lead);
       step.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -1215,6 +1289,9 @@ setTimeout(function () {
                         _subject: 'Demo lead: ' + lead.clinic + ' (picking a time)',
                         _template: 'table', _captcha: 'false', _replyto: lead.email,
                         name: lead.name, clinic: lead.clinic, email: lead.email, mobile: lead.phone,
+                        practitioners: QUIZ_A.practitioners || '', software: QUIZ_A.software || '',
+                        tracking: QUIZ_A.tracking || '', stats_access: QUIZ_A.access || '',
+                        focus: QUIZ_A.focus || '',
                         note: 'Entered their details on askstatli.com. A Cal.com booking email follows if they pick a time.'
                       }) })
       .catch(function () {})
