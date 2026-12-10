@@ -40,6 +40,16 @@ fbq('init', '1994398044869315');
 fbq('track', 'PageView');
 }
 </script>
+<script>
+/* Remember the page a visitor first landed on (with its ad tags, e.g. fbclid,
+   gclid, utm_*) and where they came from, for the booking lead email. */
+try {
+  if (!sessionStorage.getItem('statli_landing')) {
+    sessionStorage.setItem('statli_landing', location.href);
+    sessionStorage.setItem('statli_ref', document.referrer || '');
+  }
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -472,7 +482,8 @@ Cal("inline", {
   // Cal.com's phone field (attendeePhoneNumber) only takes the +61 form.
   config: { layout: "month_view", name: lead.name, email: lead.email,
             attendeePhoneNumber: toE164(lead.phone),
-            notes: "Clinic: " + lead.clinic + quizNotes() }
+            notes: "Clinic: " + lead.clinic + quizNotes() + "\nSource: " + leadSource().label +
+                   "\nLanding page: " + leadSource().landing }
 });
 
 // Match the site rather than Cal's defaults. Always light, like the site
@@ -527,6 +538,24 @@ var QUIZ = [
         'Growing the team or opening another location', 'More revenue and profit'] }
 ];
 var QUIZ_A = {};
+// Where this visitor came from: the page they first landed on and a plain label.
+function leadSource() {
+  var land = location.href, ref = document.referrer || '';
+  try { land = sessionStorage.getItem('statli_landing') || land;
+        ref = sessionStorage.getItem('statli_ref') || ref; } catch (e) {}
+  var q = {}, label;
+  try { new URL(land).searchParams.forEach(function (v, k) { q[k.toLowerCase()] = v; }); } catch (e) {}
+  var src = (q.utm_source || '').toLowerCase(), refHost = '';
+  try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+  if (q.fbclid || /facebook|instagram|meta|^fb$|^ig$/.test(src)) label = 'Meta ads';
+  else if (q.gclid || q.gbraid || q.wbraid || (src === 'google' && /cpc|paid|ads/.test(q.utm_medium || ''))) label = 'Google Ads';
+  else if (src) label = 'Tagged link: ' + src + (q.utm_medium ? ' / ' + q.utm_medium : '');
+  else if (/google\.|bing\.|duckduckgo|yahoo|ecosia/.test(refHost)) label = 'Organic search (' + refHost + ')';
+  else if (/facebook|instagram|linkedin|t\.co|twitter|x\.com/.test(refHost)) label = 'Social, not an ad (' + refHost + ')';
+  else if (refHost && refHost.indexOf('askstatli.com') < 0) label = 'Link from ' + refHost;
+  else label = 'Direct (typed in, bookmark or app)';
+  return { label: label, landing: land, referrer: ref || '(none)' };
+}
 var QUIZ_LABEL = { practitioners: 'Practitioners', software: 'Software', tracking: 'Tracks stats',
                    access: 'Time to find stats', focus: 'Biggest focus' };
 function quizNotes() {
@@ -611,6 +640,8 @@ function quizNotes() {
                         practitioners: QUIZ_A.practitioners || '', software: QUIZ_A.software || '',
                         tracking: QUIZ_A.tracking || '', stats_access: QUIZ_A.access || '',
                         focus: QUIZ_A.focus || '',
+                        source: leadSource().label, landing_page: leadSource().landing,
+                        referrer: leadSource().referrer,
                         note: 'Entered their details on askstatli.com. A Cal.com booking email follows if they pick a time.'
                       }) })
       .catch(function () {})
@@ -709,7 +740,9 @@ window.addEventListener('pageshow', function () {
         name: get('name'), clinic: get('clinic'), email: get('email'),
         phone: get('phone') || '-', chiropractors: get('chiros'), locations: get('locations'),
         software: get('software'), preferred_times: get('times'),
-        number_to_get_a_handle_on: get('message') || '(not answered)'
+        number_to_get_a_handle_on: get('message') || '(not answered)',
+        source: typeof leadSource === 'function' ? leadSource().label : '',
+        landing_page: typeof leadSource === 'function' ? leadSource().landing : location.href
       }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {

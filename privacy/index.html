@@ -40,6 +40,16 @@ fbq('init', '1994398044869315');
 fbq('track', 'PageView');
 }
 </script>
+<script>
+/* Remember the page a visitor first landed on (with its ad tags, e.g. fbclid,
+   gclid, utm_*) and where they came from, for the booking lead email. */
+try {
+  if (!sessionStorage.getItem('statli_landing')) {
+    sessionStorage.setItem('statli_landing', location.href);
+    sessionStorage.setItem('statli_ref', document.referrer || '');
+  }
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
