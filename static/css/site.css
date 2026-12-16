@@ -1875,6 +1875,8 @@ h3, h4 { letter-spacing: -0.005em; }
 .lp-quotes { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 60rem;
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .lp-quotes .voice-card { width: auto; }
+/* Offer box sits on the short note under it. */
+.lp-offer .founding { margin-bottom: 0; }
 .lp-prices { list-style: none; padding: 0; margin: 1.2rem auto 0; max-width: 46rem; display: grid; gap: .6rem; }
 .lp-prices li { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: .85rem 1.2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
